@@ -1,0 +1,102 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Analisis1Prac7Aguiluz.MainPage"
+             BackgroundColor="{AppThemeBinding Light=#F4F6F9, Dark=#121212}"
+             Title="Editar Perfil">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="25" HorizontalOptions="Center" WidthRequest="400">
+
+            <VerticalStackLayout HorizontalOptions="Center" Spacing="10">
+                <Border StrokeShape="RoundRectangle 60"
+                        WidthRequest="120"
+                        HeightRequest="120"
+                        HorizontalOptions="Center"
+                        BackgroundColor="#512BD4">
+
+                    <Grid>
+                        <Label x:Name="lblIniciales" 
+                               Text="AA" 
+                               TextColor="White" 
+                               FontSize="36" 
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center" 
+                               VerticalOptions="Center"
+                               IsVisible="True"/>
+
+                        <Image x:Name="imgPerfil" 
+                         Source="dotnet_bot.png" 
+                         Aspect="AspectFill"
+                         WidthRequest="120" 
+                         HeightRequest="120" 
+                         HorizontalOptions="Center" 
+                         VerticalOptions="Center"
+                         IsVisible="False"/>
+                    </Grid>
+
+                </Border>
+                <Label Text="Mi Información" 
+                       FontSize="22" 
+                       FontAttributes="Bold" 
+                       HorizontalOptions="Center"
+                       TextColor="{AppThemeBinding Light=#333333, Dark=#FFFFFF}"/>
+            </VerticalStackLayout>
+
+            <Border StrokeShape="RoundRectangle 12" 
+                    Padding="20" 
+                    BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}"
+                    StrokeThickness="0">
+
+                <Grid RowDefinitions="Auto, Auto, Auto, Auto" ColumnDefinitions="Auto, *" RowSpacing="15" ColumnSpacing="15">
+
+                    <Label Grid.Row="0" Grid.Column="0" Text="" FontSize="20" VerticalOptions="Center"/>
+                    <VerticalStackLayout Grid.Row="0" Grid.Column="1">
+                        <Label Text="Nombre completo" FontSize="12" TextColor="Gray"/>
+                        <Entry x:Name="txtNombre" 
+                               Placeholder="Escribe tu nombre aquí" 
+                               TextChanged="OnNombreTextChanged" 
+                               TextColor="{AppThemeBinding Light=#333333, Dark=#FFFFFF}"/>
+                    </VerticalStackLayout>
+
+                    <Label Grid.Row="1" Grid.Column="0" Text="" FontSize="20" VerticalOptions="Center"/>
+                    <VerticalStackLayout Grid.Row="1" Grid.Column="1">
+                        <Label Text="Dirección" FontSize="12" TextColor="Gray"/>
+                        <Entry x:Name="txtDireccion" 
+                               Placeholder="Escribe tu dirección" 
+                               TextColor="{AppThemeBinding Light=#333333, Dark=#FFFFFF}"/>
+                    </VerticalStackLayout>
+
+                    <Label Grid.Row="2" Grid.Column="0" Text="" FontSize="20" VerticalOptions="Center"/>
+                    <VerticalStackLayout Grid.Row="2" Grid.Column="1">
+                        <Label Text="Teléfono" FontSize="12" TextColor="Gray"/>
+                        <Entry x:Name="txtTelefono" 
+                               Keyboard="Telephone" 
+                               Placeholder="Ej: 7000-0000" 
+                               TextColor="{AppThemeBinding Light=#333333, Dark=#FFFFFF}"/>
+                    </VerticalStackLayout>
+
+                    <Label Grid.Row="3" Grid.Column="0" Text="" FontSize="20" VerticalOptions="Center"/>
+                    <VerticalStackLayout Grid.Row="3" Grid.Column="1">
+                        <Label Text="Correo electrónico" FontSize="12" TextColor="Gray"/>
+                        <Entry x:Name="txtCorreo" 
+                               Keyboard="Email" 
+                               Placeholder="ejemplo@correo.com" 
+                               TextColor="{AppThemeBinding Light=#333333, Dark=#FFFFFF}"/>
+                    </VerticalStackLayout>
+
+                </Grid>
+            </Border>
+
+            <Button Text="Guardar Información"
+                    BackgroundColor="#512BD4"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="8"
+                    HeightRequest="50"
+                    Clicked="OnGuardarClicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
